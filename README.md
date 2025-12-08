@@ -27,10 +27,9 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=user@gmail.com
 SMTP_PASSWORD=examplepassword
-EMAIL_FROM="RFP System <no-reply@example.com>"
+EMAIL_FROM="RFP System <no-reply@example.com>" ```
 
-
-1.2 Installing Dependencies
+## 1.2 Installing Dependencies
 Backend
 
 cd backend
@@ -44,7 +43,7 @@ cd frontend
 npm install
 npm run dev
 
-1.3 Configuring Email Sending
+## 1.3 Configuring Email Sending
 
 This project uses SMTP via Nodemailer.
 
@@ -58,7 +57,7 @@ SendGrid/SES require API credentials
 
 Email sending is triggered via: POST /api/v1/rfps/:id/send-invites
 
-1.4 Running the Project Locally
+## 1.4 Running the Project Locally
 
 Start PostgreSQL
 
@@ -70,7 +69,7 @@ Optionally seed vendors/RFPs
 
 Test using Postman
 
-1.5 Seed Data Example
+## 1.5 Seed Data Example
 
 INSERT INTO vendors(id, name, email) VALUES
 ('v1', 'Vendor A', 'vendorA@example.com
