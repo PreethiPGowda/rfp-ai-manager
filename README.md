@@ -5,7 +5,7 @@ An AI-powered system for automating RFP creation, vendor invitations, proposal h
 
 # 1. Project Setup
 
-## 1.1 Prerequisites
+## 1.1 Prereqßuisites
 Ensure the following are installed:
 
 - **Node.js** v18+
@@ -27,21 +27,24 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=user@gmail.com
 SMTP_PASSWORD=examplepassword
-EMAIL_FROM="RFP System <no-reply@example.com>" ```
+EMAIL_FROM="RFP System <no-reply@example.com>"
+```
 
 ## 1.2 Installing Dependencies
 Backend
 
-cd backend
+```cd backend
 npm install
 npm run migrate
 npm run dev
+```
 
 Frontend
 
-cd frontend
+```cd frontend
 npm install
 npm run dev
+```
 
 ## 1.3 Configuring Email Sending
 
@@ -49,13 +52,13 @@ This project uses SMTP via Nodemailer.
 
 Steps:
 
-Add SMTP credentials in .env
+- Add SMTP credentials in .env
 
-Gmail requires an App Password
+- Gmail requires an App Password
 
-SendGrid/SES require API credentials
+- SendGrid/SES require API credentials
 
-Email sending is triggered via: POST /api/v1/rfps/:id/send-invites
+- Email sending is triggered via: POST /api/v1/rfps/:id/send-invites
 
 ## 1.4 Running the Project Locally
 
@@ -71,45 +74,48 @@ Test using Postman
 
 ## 1.5 Seed Data Example
 
+```
 INSERT INTO vendors(id, name, email) VALUES
 ('v1', 'Vendor A', 'vendorA@example.com
 '),
 ('v2', 'Vendor B', 'vendorB@example.com
 ');
+```
 
-2. Tech Stack
+# 2. Tech Stack
 Backend
 
-Node.js
+- Node.js
 
-TypeScript
+- TypeScript
 
-Express.js
+- Express.js
 
-PostgreSQL (pg)
+- PostgreSQL (pg)
 
-Nodemailer
+- Nodemailer
 
-Groq / OpenAI LLM APIs
+- Groq / OpenAI LLM APIs
 
 Frontend
 
-React + Vite (optional)
+- React + Vite (optional)
 
-Key Libraries
+- Key Libraries
 
-pg
+- pg
 
-uuid
+- uuid
 
-zod (if used)
+- zod (if used)
 
-nodemailer
+- nodemailer
 
-express
+- express
 
-3. API Documentation
-3.1 Create RFP (AI-Generated)
+# 3. API Documentation
+
+## 3.1 Create RFP (AI-Generated)
 
 POST /api/v1/rfps/from-text
 
@@ -125,9 +131,9 @@ Success Response:
 "title": "Laptops Purchase"
 }
 
-3.2 Create Vendor Invites
+## 3.2 Create Vendor Invites
 
-POST /api/v1/rfps/:id/invite
+POST /api/v1/rfps/:id/invites
 
 Request Body:
 {
@@ -143,7 +149,7 @@ Success Response:
 }
 ]
 
-3.3 Send Invitations
+## 3.3 Send Invitations
 
 POST /api/v1/rfps/:id/send-invites
 
@@ -153,14 +159,15 @@ Success:
 Error:
 { "error": "RFP not found" }
 
-3.4 List Invitations
+## 3.4 List Invitations
 
 GET /api/v1/rfps/:id/invites
 
 Returns all vendor invites for the specified RFP.
 
-4. Decisions & Assumptions
-4.1 Key Design Decisions
+# 4. Decisions & Assumptions
+
+## 4.1 Key Design Decisions
 
 PostgreSQL chosen for relational workflows
 
@@ -172,7 +179,7 @@ Email sending built into transactional workflow
 
 Clean controller → service → DB architecture
 
-4.2 Assumptions
+## 4.2 Assumptions
 
 Vendor emails already exist in DB
 
@@ -186,18 +193,21 @@ No attachment support yet
 
 Email template is simple and customizable
 
-5. AI Tools Usage
-5.1 Tools Used
+# 5. AI Tools Usage
 
-ChatGPT
+## 5.1 Tools Used
 
-Groq API
+- VS Code
 
-GitHub Copilot
+- GitHub 
 
-VS Code
+- Copilot
 
-5.2 How AI Helped
+- ChatGPT
+
+- Groq API
+
+## 5.2 How AI Helped
 
 Generated Express boilerplate
 
@@ -211,7 +221,7 @@ Created email flow templates
 
 Improved error handling
 
-5.3 Notable Prompt Styles
+## 5.3 Notable Prompt Styles
 
 “Convert this unstructured procurement text into clean JSON fields.”
 
@@ -221,7 +231,7 @@ Improved error handling
 
 “Improve transactional logic for invitations.”
 
-5.4 Key Learnings
+## 5.4 Key Learnings
 
 System prompts ensure consistent JSON
 
