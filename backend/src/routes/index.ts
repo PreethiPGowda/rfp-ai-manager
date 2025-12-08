@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { rfpRouter } from './../rfp/route';
+import { rfpRouter } from '../rfp/routes';
 import { vendorRouter } from './../vendor/route';
 
 export const apiRouter = Router();
