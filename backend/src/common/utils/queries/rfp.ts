@@ -33,7 +33,7 @@ export const SELECT_RFP_BY_ID = `
   WHERE r.id = $1
 `;
 
-export const SELECT_RFP_LINE_ITEMS = `
+export const SELECT_RFP_LINE_ITEMS_BY_RFP_ID = `
   SELECT
     id,
     rfp_id AS "rfpId",
@@ -45,4 +45,15 @@ export const SELECT_RFP_LINE_ITEMS = `
     updated_at AS "updatedAt"
   FROM rfp_line_items
   WHERE rfp_id = $1
+`;
+
+export const SELECT_RFPS_LIST = `
+  SELECT
+    id,
+    title,
+    status,
+    created_at AS "createdAt",
+    updated_at AS "updatedAt"
+  FROM rfps
+  ORDER BY created_at DESC
 `;

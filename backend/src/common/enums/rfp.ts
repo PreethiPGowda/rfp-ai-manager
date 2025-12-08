@@ -1,5 +1,14 @@
-export enum RFP_STATUS {
+export enum RfpStatus {
   DRAFT = 'DRAFT',
   SENT = 'SENT',
+  RESPONSES_PENDING = 'RESPONSES_PENDING',
+  RESPONSES_RECEIVED = 'RESPONSES_RECEIVED',
   CLOSED = 'CLOSED',
+}
+
+export enum RfpVendorStatus {
+  INVITED = 'INVITED',
+  SENT = 'SENT',
+  RESPONDED = 'RESPONDED',
+  DECLINED = 'DECLINED',
 }

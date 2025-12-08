@@ -1,3 +1,4 @@
+import { RfpVendorStatus } from '../common/enums/rfp';
 
 export type RfpLineItem = {
   id?: string;
@@ -14,7 +15,7 @@ export type CreateRfpFromTextInput = {
   createdById: string;
 }
 
-export interface ParsedRfp = {
+export type ParsedRfp = {
   title: string;
   budget?: number;
   currency?: string;
@@ -28,3 +29,36 @@ export interface ParsedRfp = {
     requiredSpecs?: Record<string, string>;
   }[];
 }
+
+export type RfpVendorInvite = {
+  id: string;
+  rfpId: string;
+  vendorId: string;
+  status: RfpVendorStatus;
+  sentAt?: Date | null;
+  respondedAt?: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type CreateInvitesForRfpInput = {
+  rfpId: string;
+  vendorIds: string[];
+};
+
+export type RfpComparisonItem = {
+  vendorId: string;
+  vendorName: string;
+  totalPrice: number | null;
+  currency: string | null;
+  deliveryDays: number | null;
+  paymentTerms: string | null;
+  warrantyTerms: string | null;
+  aiScore: number | null;
+};
+
+export type RfpComparisonResult = {
+  summary: string;
+  recommendation: string;
+  items: RfpComparisonItem[];
+};

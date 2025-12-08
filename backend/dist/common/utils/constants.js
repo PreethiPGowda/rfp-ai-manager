@@ -1,4 +1,4 @@
-
+"use strict";
 const GptModel = 'gpt-4.1-mini';
 const SystemPrompt = `You are a procurement assistant that converts natural-language purchase descriptions into a structured JSON RFP object.
 You MUST follow this TypeScript type exactly:
@@ -28,7 +28,6 @@ Rules:
 - Do NOT hallucinate items or quantities not clearly suggested by the text.
 - If something is not clearly specified, omit the field instead of guessing.
 `.trim();
-
 const UserPrompt = `OUTPUT:
                     Return ONLY a valid JSON object of type ParsedRfp.
-                    Do NOT include any explanation, markdown, or extra text.`
+                    Do NOT include any explanation, markdown, or extra text.`;
