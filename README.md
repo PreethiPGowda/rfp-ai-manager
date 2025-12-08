@@ -1,41 +1,48 @@
-# rfp-ai-manager
-An AI system that manages RFP processing and vendor evaluation.
+RFP AI Manager
+
+An AI-powered system for automating RFP creation, vendor invitations, proposal handling, and vendor evaluation.
 
 1. Project Setup
 1.1 Prerequisites
 
-Ensure you have the following installed:
+Ensure the following are installed:
 
-Node.js: v18+
+Node.js v18+
 
 npm or yarn
 
-PostgreSQL: v14 or above
+PostgreSQL v14+
 
 AI Provider API Key (Groq/OpenAI)
 
-Email Service Credentials (SMTP)
+SMTP Email Credentials
 
-Create a .env file
+Create a .env file:
+
 DATABASE_URL=postgresql://user@localhost:5432/rfp_ai_db
 PORT=4000
 NODE_ENV=development
+
 GORQAI_API_KEY=gsk_example
 
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=user@gmail.com
+
 SMTP_PASSWORD=examplepassword
-EMAIL_FROM="RFP System <no-reply@example.com>" 
+EMAIL_FROM="RFP System no-reply@example.com
+"
 
 1.2 Installing Dependencies
 Backend
+
 cd backend
 npm install
-npm run migrate   
+npm run migrate
 npm run dev
 
 Frontend
+
 cd frontend
 npm install
 npm run dev
@@ -48,31 +55,31 @@ Steps:
 
 Add SMTP credentials in .env
 
-Configure provider:
+Gmail requires an App Password
 
-Gmail → requires App Password
+SendGrid/SES require API credentials
 
-SendGrid/SES → add API credentials accordingly
-
-Email sending is triggered via:
-
-POST /api/v1/rfps/:id/send-invites
+Email sending is triggered via: POST /api/v1/rfps/:id/send-invites
 
 1.4 Running the Project Locally
 
 Start PostgreSQL
 
-Update .env
+Configure .env
 
-Run backend:
+Run backend: npm run dev
 
-npm run dev
-
-Seed optional vendor/RFP sample data
+Optionally seed vendors/RFPs
 
 Test using Postman
 
-1.5 Seed Data
+1.5 Seed Data Example
+
+INSERT INTO vendors(id, name, email) VALUES
+('v1', 'Vendor A', 'vendorA@example.com
+'),
+('v2', 'Vendor B', 'vendorB@example.com
+');
 
 2. Tech Stack
 Backend
@@ -87,15 +94,11 @@ PostgreSQL (pg)
 
 Nodemailer
 
-Groq/OpenAI LLM API
+Groq / OpenAI LLM APIs
 
 Frontend
 
 React + Vite (optional)
-
-AI Provider
-
-Groq (Chat Completions API)
 
 Key Libraries
 
@@ -114,78 +117,78 @@ express
 
 POST /api/v1/rfps/from-text
 
-Request Body
+Request Body:
 {
-  "title": "Laptops Purchase",
-  "description": "Need laptops, budget 50k USD"
+"title": "Laptops Purchase",
+"description": "Need laptops, budget 50k USD"
 }
 
-Success Response
+Success Response:
 {
-  "id": "uuid",
-  "title": "Laptops Purchase"
+"id": "uuid",
+"title": "Laptops Purchase"
 }
 
 3.2 Create Vendor Invites
 
 POST /api/v1/rfps/:id/invite
 
-Body
+Request Body:
 {
-  "vendorIds": ["v1", "v2"]
+"vendorIds": ["v1", "v2"]
 }
 
-Response
+Success Response:
 [
-  {
-    "id": "uuid",
-    "vendorId": "v1",
-    "status": "INVITED"
-  }
+{
+"id": "uuid",
+"vendorId": "v1",
+"status": "INVITED"
+}
 ]
 
 3.3 Send Invitations
 
 POST /api/v1/rfps/:id/send-invites
 
-Success Response
+Success:
 { "count": 2 }
 
-Error
+Error:
 { "error": "RFP not found" }
 
 3.4 List Invitations
 
 GET /api/v1/rfps/:id/invites
 
-Returns all vendor invites for an RFP
+Returns all vendor invites for the specified RFP.
 
 4. Decisions & Assumptions
 4.1 Key Design Decisions
 
-PostgreSQL chosen for relational RFP/vendor workflows
+PostgreSQL chosen for relational workflows
 
 Separate tables for RFPs, vendors, and invite statuses
 
-AI parser converts unstructured text → structured RFP JSON
+AI converts unstructured text into structured JSON
 
-Email sending integrated into transactional workflow
+Email sending built into transactional workflow
 
-Service-layer architecture (controller → service → DB)
+Clean controller → service → DB architecture
 
 4.2 Assumptions
 
 Vendor emails already exist in DB
 
-AI returns valid structured JSON (validated before parse)
+AI response is validated before use
 
-Proposal submission is via email (no portal yet)
+Proposal submission happens via email
 
-Budget, currency, delivery dates may be unstructured
+Budget/currency/delivery formats may vary
 
-No file upload support for proposals
+No attachment support yet
 
-Email template is basic and can be customized later.
+Email template is simple and customizable
 
 5. AI Tools Usage
 5.1 Tools Used
@@ -196,21 +199,21 @@ Groq API
 
 GitHub Copilot
 
-VS code IDE
+VS Code
 
 5.2 How AI Helped
 
-Generated boilerplate Express routes & service structure
+Generated Express boilerplate
 
-Suggested SQL improvements
+Improved SQL structure
 
-Assisted debugging of TypeScript errors
+Helped debug TypeScript errors
 
-Helped design RFP parsing logic
+Designed RFP parsing logic
 
-Created email templates & workflow ideas
+Created email flow templates
 
-Provided validation & error-handling improvements
+Improved error handling
 
 5.3 Notable Prompt Styles
 
@@ -222,14 +225,14 @@ Provided validation & error-handling improvements
 
 “Improve transactional logic for invitations.”
 
-5.4 Key Learnings from AI Usage
+5.4 Key Learnings
 
-Proper system prompts guarantee consistent JSON
+System prompts ensure consistent JSON
 
-Multi-model testing improves reliability
+Cross-model testing improves reliability
 
-Code review with AI helps catch edge cases
+AI-assisted debugging accelerates development
 
-AI-assisted architecture decisions accelerate development
+Always validate AI output before DB operations
 
-Validating AI output is crucial for DB safety
+AI accelerates architecture and coding
