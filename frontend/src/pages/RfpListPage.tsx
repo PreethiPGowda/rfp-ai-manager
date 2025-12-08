@@ -64,7 +64,7 @@ export const RfpListPage = () => {
 
         <form onSubmit={handleCreate} style={{ display: 'grid', gap: 8 }}>
           <input
-            placeholder="Optional title (e.g. 'Laptops & Monitors Q2')"
+            placeholder="Title (e.g. 'Laptops & Monitors Q2')"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             style={{
