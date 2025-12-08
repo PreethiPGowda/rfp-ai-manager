@@ -5,7 +5,7 @@ An AI-powered system for automating RFP creation, vendor invitations, proposal h
 
 # 1. Project Setup
 
-## 1.1 Prereqßuisites
+## 1.1 Prerequisites
 Ensure the following are installed:
 
 - **Node.js** v18+
@@ -242,3 +242,111 @@ AI-assisted debugging accelerates development
 Always validate AI output before DB operations
 
 AI accelerates architecture and coding
+
+# 6. Additional Notes (Limitations & Next Steps)
+
+## 6.1 Known Limitations
+
+No authentication/authorization yet
+
+- Any user who can hit the API can create RFPs and send invites.
+
+- In a real system, we’d need org-level users, roles, and access control.
+
+Email delivery is basic
+
+- Uses a simple text template.
+
+- No tracking of opens, bounces, or delivery failures.
+
+- No retry mechanism or queue (e.g., if SMTP is down, the request just fails).
+
+AI parsing is “best effort”
+
+- Relies on the LLM to return well-structured JSON.
+
+- If the input text is very messy or incomplete, the extracted fields may be wrong or partial.
+
+- Currently no confidence scores or human review step.
+
+No UI for vendors
+
+- Vendors respond via email only.
+
+- There is no vendor portal to submit proposals, ask questions, or track status.
+
+Limited RFP lifecycle
+
+- Basic states (e.g., created, invites sent) are covered.
+
+- No full workflow like draft → published → closed → awarded → archived.
+
+No advanced evaluation / scoring yet
+
+- Proposals are not auto-scored or ranked.
+
+- No weighted criteria (price vs delivery time vs quality, etc.).
+
+Minimal validation & error handling at the edges
+
+- Core flows are handled, but some edge cases (e.g., duplicate vendors, invalid emails, partial AI output) can be hardened further.
+
+ ## 6.2 What I Would Do Next
+
+Add authentication and multi-tenant support
+
+- Secure the APIs with JWT/Auth0.
+
+- Support multiple companies, each with isolated RFPs and vendors.
+
+Build a vendor portal, Simple frontend where vendors can:
+
+- View invited RFPs
+
+- Submit proposals via forms
+
+- Upload supporting documents
+
+- Track status
+
+Improve AI parsing robustness
+
+- Add stricter JSON validation and fallback logic.
+
+- Use system prompts + schemas to enforce structure.
+
+- Store the raw text and parsed version for audit and comparison.
+
+AI-assisted proposal evaluation
+
+- Summarize proposals side by side.
+
+- Highlight key differences (price, delivery, warranty, risks).
+
+- Suggest a ranking based on configurable weights.
+
+Better email & notification layer
+
+- Add a queue (e.g., BullMQ, SQS) for sending emails asynchronously.
+
+- Store email logs and statuses.
+
+- Add reminders/automatic follow-ups for vendors who haven’t replied.
+
+Richer RFP data model
+
+- Line items (each item with quantity, specs, target price).
+
+- Attachments (S3 or similar).
+
+- Deadlines, evaluation criteria, and internal notes.
+
+Production-readiness improvements
+
+- Add logging and structured error tracking.
+
+- Add tests (unit + integration) for main flows.
+
+- Add migrations and versioned schema management.
+
+- Containerize with Docker and add basic CI/CD.
