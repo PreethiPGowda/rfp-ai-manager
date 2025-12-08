@@ -1,24 +1,22 @@
-RFP AI Manager
-
+# RFP AI Manager
 An AI-powered system for automating RFP creation, vendor invitations, proposal handling, and vendor evaluation.
 
-1. Project Setup
-1.1 Prerequisites
+---
 
+# 1. Project Setup
+
+## 1.1 Prerequisites
 Ensure the following are installed:
 
-Node.js v18+
+- **Node.js** v18+
+- **npm** or **yarn**
+- **PostgreSQL** v14+
+- **AI Provider API Key** (Groq/OpenAI)
+- **SMTP Email Credentials**
 
-npm or yarn
+Create a `.env` file:
 
-PostgreSQL v14+
-
-AI Provider API Key (Groq/OpenAI)
-
-SMTP Email Credentials
-
-Create a .env file:
-
+```env
 DATABASE_URL=postgresql://user@localhost:5432/rfp_ai_db
 PORT=4000
 NODE_ENV=development
@@ -28,10 +26,9 @@ GORQAI_API_KEY=gsk_example
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=user@gmail.com
-
 SMTP_PASSWORD=examplepassword
-EMAIL_FROM="RFP System no-reply@example.com
-"
+EMAIL_FROM="RFP System <no-reply@example.com>"
+
 
 1.2 Installing Dependencies
 Backend
