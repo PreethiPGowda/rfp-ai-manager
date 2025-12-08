@@ -56,7 +56,7 @@ export const RfpListPage = () => {
           boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
         }}
       >
-        <h2 style={{ marginBottom: 8 }}>Create RFP from natural language</h2>
+        <h2 style={{ marginBottom: 8 }}>Create RFP</h2>
         <p style={{ fontSize: 14, color: '#4b5563', marginBottom: 8 }}>
           Describe what you want to buy. The backend will parse it into a
           structured RFP.
